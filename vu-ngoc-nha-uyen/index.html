@@ -1,1 +1,990 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bé Uyên Tập Đọc Tiếng Anh</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
+  <style>
+    :root {
+      --bg-sky: #fff8eb;
+      --card-shadow: 0 8px 20px rgba(251, 146, 60, 0.14);
+      --card-shadow-active: 0 12px 28px rgba(59, 130, 246, 0.28);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, #fde68a 0%, transparent 32%),
+        radial-gradient(circle at 90% 15%, #bae6fd 0%, transparent 34%),
+        radial-gradient(circle at 80% 90%, #fecdd3 0%, transparent 34%),
+        radial-gradient(circle at 15% 85%, #bbf7d0 0%, transparent 30%),
+        #fffaf0;
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-fun {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Tactile chunky kid buttons */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      user-select: none;
+    }
+    .btn-3d:active {
+      transform: translateY(3px) scale(0.98);
+    }
+
+    .card-sentence {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      box-shadow: var(--card-shadow);
+    }
+    .card-sentence:hover {
+      transform: translateY(-2px);
+    }
+    .card-sentence.active-reading {
+      border-color: #3b82f6 !important;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 100%) !important;
+      box-shadow: var(--card-shadow-active);
+      transform: scale(1.01);
+    }
+
+    /* Clickable words */
+    .word-token {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 1px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .word-token:hover {
+      background-color: #fef08a;
+      color: #9a3412;
+      transform: scale(1.05);
+    }
+    .word-token:active {
+      background-color: #fde047;
+      transform: scale(0.96);
+    }
+
+    /* Floating mascot bounce */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    /* Pop-in modal */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.84) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Pulse icon when speaking */
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+    .speaking-icon {
+      animation: pulseSpeak 0.9s ease-in-out infinite;
+    }
+
+    /* Vietnamese translation reveal */
+    .vi-box {
+      animation: fadeSlide 0.25s ease-out forwards;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app" class="max-w-4xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="home-screen" class="min-h-[86vh] flex flex-col items-center justify-center text-center py-6">
+      <!-- Cheerful Kid-Friendly Mascot SVG Badge -->
+      <div class="animate-float mb-4 relative">
+        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-pink-300 via-amber-200 to-sky-300 p-2 shadow-xl flex items-center justify-center border-4 border-white">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Cheerful Koala Mascot">
+            <!-- Koala Ears -->
+            <circle cx="28" cy="48" r="17" fill="#93c5fd" stroke="#3b82f6" stroke-width="3"/>
+            <circle cx="28" cy="48" r="9" fill="#fbcfe8"/>
+            <circle cx="92" cy="48" r="17" fill="#93c5fd" stroke="#3b82f6" stroke-width="3"/>
+            <circle cx="92" cy="48" r="9" fill="#fbcfe8"/>
+            <!-- Head -->
+            <circle cx="60" cy="64" r="36" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+            <!-- Eyes -->
+            <circle cx="46" cy="57" r="6" fill="#1e293b"/>
+            <circle cx="44" cy="55" r="2" fill="#fff"/>
+            <circle cx="74" cy="57" r="6" fill="#1e293b"/>
+            <circle cx="72" cy="55" r="2" fill="#fff"/>
+            <!-- Cheeks -->
+            <ellipse cx="35" cy="69" rx="7" ry="4" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="85" cy="69" rx="7" ry="4" fill="#fda4af" opacity="0.85"/>
+            <!-- Nose & Smile -->
+            <ellipse cx="60" cy="66" rx="6.5" ry="5" fill="#475569"/>
+            <path d="M 49 75 Q 60 86 71 75" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Star Badge -->
+            <polygon points="96,24 99,31 107,31 101,36 103,43 96,39 89,43 91,36 85,31 93,31" fill="#facc15" stroke="#ca8a04" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <span class="absolute -bottom-1 -right-1 text-3xl">🌸</span>
+      </div>
+
+      <h1 class="font-fun text-3xl sm:text-5xl font-bold text-pink-600 drop-shadow-sm tracking-tight leading-tight">
+        Bé Uyên Tập Đọc Tiếng Anh
+      </h1>
+      <p class="mt-2 text-base sm:text-xl font-bold text-sky-700">
+        Uyên's English Reading Adventure 🌟
+      </p>
+      <p class="mt-3 max-w-md text-sm sm:text-base text-slate-600 font-semibold bg-white/80 backdrop-blur px-4 py-2 rounded-2xl border border-amber-200 shadow-sm">
+        Chọn một trò chơi bên dưới để bắt đầu luyện đọc cùng âm thanh vui nhộn nhé!
+      </p>
+
+      <!-- Home Speed Toggles -->
+      <div class="mt-4 flex items-center bg-white/90 p-1.5 rounded-2xl border-2 border-amber-200 shadow-sm gap-1.5">
+        <span class="text-xs sm:text-sm font-bold text-slate-600 px-2">Tốc độ:</span>
+        <button id="home-btn-slow" onclick="setSpeed(0.72)" class="btn-3d px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors">
+          🐢 Chậm
+        </button>
+        <button id="home-btn-normal" onclick="setSpeed(0.95)" class="btn-3d px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors">
+          🐇 Bình thường
+        </button>
+      </div>
+
+      <!-- Two Big Colorful Mode Buttons -->
+      <div class="mt-7 w-full max-w-xl grid grid-cols-1 gap-5 px-2">
+        <button onclick="openMode(1)" class="btn-3d w-full text-left bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 text-white rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#1d4ed8] border-4 border-white flex items-center gap-4 hover:brightness-105">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/25 flex items-center justify-center text-4xl shrink-0">
+            📖
+          </div>
+          <div>
+            <div class="font-fun text-xl sm:text-2xl font-bold leading-snug">
+              Lựa chọn 1: Bài giới thiệu
+            </div>
+            <div class="text-sky-100 text-sm sm:text-base font-semibold mt-1">
+              22 câu giới thiệu bản thân của bé Uyên • Có nút Đọc tất cả
+            </div>
+          </div>
+        </button>
+
+        <button onclick="openMode(2)" class="btn-3d w-full text-left bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 text-white rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#0f766e] border-4 border-white flex items-center gap-4 hover:brightness-105">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/25 flex items-center justify-center text-4xl shrink-0">
+            ❓
+          </div>
+          <div>
+            <div class="font-fun text-xl sm:text-2xl font-bold leading-snug">
+              Lựa chọn 2: Hỏi - Đáp (Q&amp;A)
+            </div>
+            <div class="text-emerald-50 text-sm sm:text-base font-semibold mt-1">
+              24 cặp câu hỏi &amp; trả lời sinh động • Nghe đọc &amp; dịch nghĩa
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Small feature pills -->
+      <div class="mt-8 flex flex-wrap justify-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
+        <span class="bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">🔊 Giọng đọc chuẩn</span>
+        <span class="bg-pink-100 border border-pink-300 px-3 py-1 rounded-full">🇻🇳 Dịch Tiếng Việt</span>
+        <span class="bg-sky-100 border border-sky-300 px-3 py-1 rounded-full">📱 Tối ưu cho iPhone/iPad</span>
+      </div>
+    </section>
+
+    <!-- ==================== GAME SCREEN (SHARED FOR MODE 1 & 2) ==================== -->
+    <section id="game-screen" class="hidden">
+      <!-- Sticky Top Toolbar -->
+      <header class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-3xl border-2 border-amber-200 shadow-lg p-3 sm:p-4 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Home Button -->
+          <button onclick="goHome()" class="btn-3d inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-amber-950 font-fun font-bold text-sm sm:text-base px-4 py-2 rounded-2xl shadow-[0_4px_0_#d97706] border-2 border-white">
+            🏠 Trang chủ
+          </button>
+
+          <!-- Mode Title Badge -->
+          <h2 id="mode-title" class="font-fun text-base sm:text-xl font-bold text-blue-700 text-center flex-1 min-w-[140px]">
+            📖 Bài giới thiệu của bé
+          </h2>
+
+          <!-- Speed Controls -->
+          <div class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 gap-1">
+            <button id="btn-slow" onclick="setSpeed(0.72)" class="btn-3d px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors">
+              🐢 Chậm
+            </button>
+            <button id="btn-normal" onclick="setSpeed(0.95)" class="btn-3d px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors">
+              🐇 Bình thường
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Action Row -->
+        <div class="mt-3 pt-2.5 border-t border-amber-100 flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs sm:text-sm font-bold text-orange-700 bg-orange-50 border border-orange-200 rounded-xl px-3 py-1.5 flex-1 min-w-[210px]">
+            💡 Nhấn vào câu để nghe đọc &amp; xem nghĩa. Nhấn đúp vào 1 từ để tra nghĩa &amp; cách đọc!
+          </p>
+
+          <!-- Read All Button (Shown in Mode 1) -->
+          <div id="read-all-wrap" class="flex items-center gap-2">
+            <button id="btn-read-all" onclick="toggleReadAll()" class="btn-3d inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-fun font-bold text-sm sm:text-base px-4 py-2 rounded-2xl shadow-[0_4px_0_#be123c] border-2 border-white">
+              🔊 Đọc tất cả
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content List -->
+      <main id="content-list" class="space-y-3 sm:space-y-4">
+        <!-- Cards rendered dynamically by JS -->
+      </main>
+
+      <!-- Bottom Home Shortcut -->
+      <div class="mt-8 text-center">
+        <button onclick="goHome()" class="btn-3d bg-white text-slate-700 font-fun font-bold px-6 py-3 rounded-2xl border-2 border-amber-200 shadow-md">
+          🏠 Quay về Trang chủ
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VOCABULARY POPUP MODAL ==================== -->
+  <div id="vocab-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" onclick="handleModalBackdrop(event)">
+    <div class="animate-pop relative w-full max-w-sm bg-white rounded-[2rem] border-4 border-amber-300 shadow-2xl p-6 text-center">
+      <!-- Close button -->
+      <button onclick="closeVocabModal()" aria-label="Đóng" class="btn-3d absolute top-3 right-3 w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 font-bold text-xl flex items-center justify-center">
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-1 bg-sky-100 text-sky-700 font-bold text-xs px-3 py-1 rounded-full mb-3">
+        ✨ TỪ VỰNG CỦA BÉ
+      </div>
+
+      <h3 id="modal-word" class="font-fun text-4xl font-bold text-indigo-700 break-words">
+        hello
+      </h3>
+
+      <!-- Pronunciation Box -->
+      <div class="mt-3 bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+        <div class="text-xs font-bold text-amber-700 uppercase tracking-wide">Cách đọc (Phát âm)</div>
+        <div id="modal-ipa" class="text-lg sm:text-xl font-extrabold text-orange-600 mt-0.5">
+          /həˈloʊ/ (hơ-lâu)
+        </div>
+      </div>
+
+      <!-- Vietnamese Meaning Box -->
+      <div class="mt-3 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+        <div class="text-xs font-bold text-emerald-700 uppercase tracking-wide">Nghĩa Tiếng Việt</div>
+        <div id="modal-meaning" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5">
+          Xin chào
+        </div>
+      </div>
+
+      <!-- Listen Again Button -->
+      <button id="modal-listen-btn" onclick="speakModalWord()" class="btn-3d mt-5 w-full bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-fun font-bold text-lg py-3.5 rounded-2xl shadow-[0_6px_0_#1e40af] border-2 border-white flex items-center justify-center gap-2">
+        🔊 Nghe lại từ này
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast helper for quick feedback -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden bg-slate-900/90 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg pointer-events-none"></div>
+
+  <script>
+    /* =========================================================================
+       1. DATA: MODE 1 (22 SENTENCES) & MODE 2 (24 Q&A PAIRS)
+       ========================================================================= */
+    const INTRO_DATA = [
+      { en: "Hello everyone!", vi: "Xin chào tất cả mọi người!" },
+      { en: "I’m going to introduce myself.", vi: "Mình sẽ tự giới thiệu về bản thân." },
+      { en: "My name is Uyên.", vi: "Tên của mình là Uyên." },
+      { en: "My full name is Vũ Ngọc Nhã Uyên.", vi: "Tên đầy đủ của mình là Vũ Ngọc Nhã Uyên." },
+      { en: "I'm six years old.", vi: "Mình sáu tuổi." },
+      { en: "My birthday is on the tenth of July.", vi: "Sinh nhật của mình vào ngày 10 tháng 7." },
+      { en: "I'm a student of Ngô Quyền Primary school.", vi: "Mình là học sinh trường Tiểu học Ngô Quyền." },
+      { en: "I'm in grade one.", vi: "Mình học lớp 1." },
+      { en: "I'm from Vietnam.", vi: "Mình đến từ Việt Nam." },
+      { en: "I live in Quảng Ngãi.", vi: "Mình sống ở Quảng Ngãi." },
+      { en: "I'm short and thin.", vi: "Mình thấp và gầy." },
+      { en: "I have big eyes and long hair.", vi: "Mình có đôi mắt to và mái tóc dài." },
+      { en: "I weigh nineteen kilos.", vi: "Mình nặng 19 ki-lô-gam." },
+      { en: "I like pink.", vi: "Mình thích màu hồng." },
+      { en: "My hobbies are playing with stickers and riding my bike.", vi: "Sở thích của mình là chơi nhãn dán và đi xe đạp." },
+      { en: "My favorite food is fried chicken.", vi: "Món ăn yêu thích của mình là gà rán." },
+      { en: "I like to eat grapes.", vi: "Mình thích ăn nho." },
+      { en: "I like to drink water.", vi: "Mình thích uống nước lọc." },
+      { en: "My favorite pet is a cat.", vi: "Thú cưng yêu thích của mình là một chú mèo." },
+      { en: "I can dance.", vi: "Mình có thể nhảy." },
+      { en: "In the future, I want to be a doctor.", vi: "Trong tương lai, mình muốn trở thành bác sĩ." },
+      { en: "Thank you for listening!", vi: "Cảm ơn các bạn đã lắng nghe!" }
+    ];
+
+    const QA_DATA = [
+      { q: "What is your name?", qVi: "Tên của bạn là gì?", a: "My name is Uyên.", aVi: "Tên của mình là Uyên." },
+      { q: "What is your full name?", qVi: "Tên đầy đủ của bạn là gì?", a: "My full name is Vũ Ngọc Nhã Uyên.", aVi: "Tên đầy đủ của mình là Vũ Ngọc Nhã Uyên." },
+      { q: "Are you five years old?", qVi: "Bạn năm tuổi phải không?", a: "No, I’m not.", aVi: "Không, không phải đâu." },
+      { q: "How old are you?", qVi: "Bạn bao nhiêu tuổi?", a: "I’m six years old.", aVi: "Mình sáu tuổi." },
+      { q: "When is your birthday?", qVi: "Sinh nhật của bạn khi nào?", a: "My birthday is on the tenth of July.", aVi: "Sinh nhật của mình vào ngày 10 tháng 7." },
+      { q: "What do you do?", qVi: "Bạn làm gì (bạn là ai)?", a: "I’m a student.", aVi: "Mình là học sinh." },
+      { q: "Which school are you in?", qVi: "Bạn học trường nào?", a: "I’m in Ngô Quyền Primary school.", aVi: "Mình học trường Tiểu học Ngô Quyền." },
+      { q: "Are you in grade three?", qVi: "Bạn học lớp ba phải không?", a: "No, I’m not.", aVi: "Không, không phải đâu." },
+      { q: "What grade are you in?", qVi: "Bạn học lớp mấy?", a: "I’m in grade one.", aVi: "Mình học lớp 1." },
+      { q: "Where are you from?", qVi: "Bạn đến từ đâu?", a: "I’m from Vietnam.", aVi: "Mình đến từ Việt Nam." },
+      { q: "Where do you live?", qVi: "Bạn sống ở đâu?", a: "I live in Quảng Ngãi.", aVi: "Mình sống ở Quảng Ngãi." },
+      { q: "What do you look like?", qVi: "Ngoại hình của bạn như thế nào?", a: "I’m short and thin. I have big eyes and long hair.", aVi: "Mình thấp và gầy. Mình có đôi mắt to và mái tóc dài." },
+      { q: "How much do you weigh?", qVi: "Bạn nặng bao nhiêu ki-lô-gam?", a: "I weigh nineteen kilos.", aVi: "Mình nặng 19 ki-lô-gam." },
+      { q: "What color do you like?", qVi: "Bạn thích màu gì?", a: "I like pink.", aVi: "Mình thích màu hồng." },
+      { q: "What are your hobbies?", qVi: "Sở thích của bạn là gì?", a: "My hobbies are playing with stickers and riding my bike.", aVi: "Sở thích của mình là chơi nhãn dán và đi xe đạp." },
+      { q: "What is your favorite food?", qVi: "Món ăn yêu thích của bạn là gì?", a: "My favorite food is fried chicken.", aVi: "Món ăn yêu thích của mình là gà rán." },
+      { q: "Do you like fish?", qVi: "Bạn có thích cá không?", a: "No, I don’t.", aVi: "Không, mình không thích." },
+      { q: "Do you like fruits?", qVi: "Bạn có thích trái cây không?", a: "Yes, I do.", aVi: "Có, mình thích lắm." },
+      { q: "What fruit do you like to eat?", qVi: "Bạn thích ăn loại trái cây nào?", a: "I like to eat grapes.", aVi: "Mình thích ăn nho." },
+      { q: "What drink do you like?", qVi: "Bạn thích đồ uống gì?", a: "I like water.", aVi: "Mình thích nước lọc." },
+      { q: "What is your favorite pet?", qVi: "Thú cưng yêu thích của bạn là gì?", a: "My favorite pet is a cat.", aVi: "Thú cưng yêu thích của mình là một chú mèo." },
+      { q: "What can you do?", qVi: "Bạn có thể làm gì?", a: "I can dance.", aVi: "Mình có thể nhảy." },
+      { q: "Do you want to be a teacher in the future?", qVi: "Bạn có muốn làm giáo viên trong tương lai không?", a: "No, I don’t.", aVi: "Không, mình không muốn." },
+      { q: "What do you want to be in the future?", qVi: "Bạn muốn làm gì trong tương lai?", a: "I want to be a doctor.", aVi: "Mình muốn trở thành bác sĩ." }
+    ];
+
+    /* =========================================================================
+       2. COMPREHENSIVE VOCABULARY DICTIONARY (EVERY WORD IN MODE 1 & MODE 2)
+       ========================================================================= */
+    const DICTIONARY = {
+      "a": { ipa: "/ə/ (ơ)", vi: "một (mạo từ)" },
+      "and": { ipa: "/ænd/ (en)", vi: "và" },
+      "are": { ipa: "/ɑːr/ (a)", vi: "thì, là, ở (số nhiều / với you)" },
+      "be": { ipa: "/biː/ (bi)", vi: "là, trở thành" },
+      "big": { ipa: "/bɪɡ/ (bíc)", vi: "to, lớn" },
+      "bike": { ipa: "/baɪk/ (bai-k)", vi: "xe đạp" },
+      "birthday": { ipa: "/ˈbɜːrθ.deɪ/ (bớth-đây)", vi: "ngày sinh nhật" },
+      "can": { ipa: "/kæn/ (ken)", vi: "có thể" },
+      "cat": { ipa: "/kæt/ (két)", vi: "con mèo" },
+      "chicken": { ipa: "/ˈtʃɪk.ɪn/ (chíc-kần)", vi: "thịt gà / con gà" },
+      "color": { ipa: "/ˈkʌl.ər/ (ca-lờ)", vi: "màu sắc" },
+      "dance": { ipa: "/dæns/ (đen-s)", vi: "nhảy, khiêu vũ" },
+      "do": { ipa: "/duː/ (đu)", vi: "làm (hoặc trợ động từ hỏi)" },
+      "doctor": { ipa: "/ˈdɒk.tər/ (đóc-tờ)", vi: "bác sĩ" },
+      "don't": { ipa: "/doʊnt/ (đôn-t)", vi: "không (viết tắt của do not)" },
+      "drink": { ipa: "/drɪŋk/ (đrinh-k)", vi: "uống / đồ uống" },
+      "eat": { ipa: "/iːt/ (ít)", vi: "ăn" },
+      "everyone": { ipa: "/ˈev.ri.wʌn/ (e-vri-oan)", vi: "tất cả mọi người" },
+      "eyes": { ipa: "/aɪz/ (ai-z)", vi: "đôi mắt" },
+      "favorite": { ipa: "/ˈfeɪ.vər.ɪt/ (phây-vơ-rịt)", vi: "yêu thích nhất" },
+      "fish": { ipa: "/fɪʃ/ (phít-sh)", vi: "con cá / món cá" },
+      "five": { ipa: "/faɪv/ (phai-v)", vi: "số năm (5)" },
+      "food": { ipa: "/fuːd/ (phút)", vi: "thức ăn, món ăn" },
+      "for": { ipa: "/fɔːr/ (pho)", vi: "cho, vì" },
+      "fried": { ipa: "/fraɪd/ (phrai-đ)", vi: "chiên, rán" },
+      "from": { ipa: "/frɒm/ (phrom)", vi: "từ (đến từ đâu)" },
+      "fruit": { ipa: "/fruːt/ (phrút)", vi: "trái cây, hoa quả" },
+      "fruits": { ipa: "/fruːts/ (phrút-s)", vi: "các loại trái cây" },
+      "full": { ipa: "/fʊl/ (phun)", vi: "đầy đủ" },
+      "future": { ipa: "/ˈfjuː.tʃər/ (phiu-chờ)", vi: "tương lai" },
+      "going": { ipa: "/ˈɡoʊ.ɪŋ/ (gâu-inh)", vi: "sẽ, đang đi" },
+      "grade": { ipa: "/ɡreɪd/ (grây-đ)", vi: "lớp học, khối lớp" },
+      "grapes": { ipa: "/ɡreɪps/ (grây-p-s)", vi: "những quả nho" },
+      "hair": { ipa: "/heər/ (he)", vi: "tóc, mái tóc" },
+      "have": { ipa: "/hæv/ (hev)", vi: "có" },
+      "hello": { ipa: "/həˈloʊ/ (hơ-lâu)", vi: "xin chào" },
+      "hobbies": { ipa: "/ˈhɒb.iz/ (ho-bi-z)", vi: "những sở thích" },
+      "how": { ipa: "/haʊ/ (hao)", vi: "như thế nào / bao nhiêu" },
+      "i": { ipa: "/aɪ/ (ai)", vi: "tôi, mình, em" },
+      "i'm": { ipa: "/aɪm/ (aim)", vi: "mình là / mình thì (I am)" },
+      "in": { ipa: "/ɪn/ (in)", vi: "trong, ở" },
+      "introduce": { ipa: "/ˌɪn.trəˈdjuːs/ (in-trơ-điu-s)", vi: "giới thiệu" },
+      "is": { ipa: "/ɪz/ (i-z)", vi: "là, thì" },
+      "july": { ipa: "/dʒʊˈlaɪ/ (đu-lai)", vi: "tháng Bảy (tháng 7)" },
+      "kilos": { ipa: "/ˈkiː.loʊz/ (ki-lâu-z)", vi: "ki-lô-gam (cân)" },
+      "like": { ipa: "/laɪk/ (lai-k)", vi: "thích / giống như" },
+      "listening": { ipa: "/ˈlɪs.ən.ɪŋ/ (lít-sơ-ninh)", vi: "lắng nghe" },
+      "live": { ipa: "/lɪv/ (liv)", vi: "sống, sinh sống" },
+      "long": { ipa: "/lɒŋ/ (long)", vi: "dài" },
+      "look": { ipa: "/lʊk/ (lúc)", vi: "nhìn / trông có vẻ" },
+      "much": { ipa: "/mʌtʃ/ (mất-ch)", vi: "nhiều (bao nhiêu)" },
+      "my": { ipa: "/maɪ/ (mai)", vi: "của mình, của tôi" },
+      "myself": { ipa: "/maɪˈself/ (mai-seo-f)", vi: "chính bản thân mình" },
+      "name": { ipa: "/neɪm/ (nêm)", vi: "tên" },
+      "ngãi": { ipa: "/ŋaːj˧ˀ˥/ (Ngãi)", vi: "tên riêng: Ngãi (tỉnh Quảng Ngãi)" },
+      "ngọc": { ipa: "/ŋɔk͡p˧˨ʔ/ (Ngọc)", vi: "tên riêng: Ngọc (trong Vũ Ngọc Nhã Uyên)" },
+      "ngô": { ipa: "/ŋo˧˧/ (Ngô)", vi: "tên riêng: Ngô (trường Tiểu học Ngô Quyền)" },
+      "nhã": { ipa: "/ɲaː˦ˀ˥/ (Nhã)", vi: "tên riêng: Nhã (trong Vũ Ngọc Nhã Uyên)" },
+      "nineteen": { ipa: "/ˌnaɪnˈtiːn/ (nai-tin)", vi: "số mười chín (19)" },
+      "no": { ipa: "/noʊ/ (nâu)", vi: "không" },
+      "not": { ipa: "/nɒt/ (nót)", vi: "không phải" },
+      "of": { ipa: "/ɒv/ (ov)", vi: "của" },
+      "old": { ipa: "/oʊld/ (âu-đ)", vi: "tuổi / già" },
+      "on": { ipa: "/ɒn/ (on)", vi: "vào (ngày), ở trên" },
+      "one": { ipa: "/wʌn/ (oan)", vi: "số một (1)" },
+      "pet": { ipa: "/pet/ (pét)", vi: "thú cưng" },
+      "pink": { ipa: "/pɪŋk/ (pinh-k)", vi: "màu hồng" },
+      "playing": { ipa: "/ˈpleɪ.ɪŋ/ (plây-inh)", vi: "chơi, vui chơi" },
+      "primary": { ipa: "/ˈpraɪ.mər.i/ (prai-mơ-ri)", vi: "tiểu học (cấp 1)" },
+      "quảng": { ipa: "/kwaːŋ˧˩˧/ (Quảng)", vi: "tên riêng: Quảng (tỉnh Quảng Ngãi)" },
+      "quyền": { ipa: "/kwiən˨˩/ (Quyền)", vi: "tên riêng: Quyền (trường Tiểu học Ngô Quyền)" },
+      "riding": { ipa: "/ˈraɪ.dɪŋ/ (rai-đinh)", vi: "đi xe, đạp xe" },
+      "school": { ipa: "/skuːl/ (skun)", vi: "trường học" },
+      "short": { ipa: "/ʃɔːrt/ (shót)", vi: "thấp / ngắn" },
+      "six": { ipa: "/sɪks/ (sích-s)", vi: "số sáu (6)" },
+      "stickers": { ipa: "/ˈstɪk.ərz/ (stíc-kờ-z)", vi: "những nhãn dán" },
+      "student": { ipa: "/ˈstjuː.dənt/ (stiu-đần-t)", vi: "học sinh, sinh viên" },
+      "teacher": { ipa: "/ˈtiː.tʃər/ (ti-chờ)", vi: "giáo viên, thầy/cô giáo" },
+      "tenth": { ipa: "/tenθ/ (ten-th)", vi: "ngày mùng mười (thứ 10)" },
+      "thank": { ipa: "/θæŋk/ (thenh-k)", vi: "cảm ơn" },
+      "the": { ipa: "/ðə/ (đơ)", vi: "cái, này (mạo từ xác định)" },
+      "thin": { ipa: "/θɪn/ (thin)", vi: "gầy, mảnh khảnh" },
+      "three": { ipa: "/θriː/ (thri)", vi: "số ba (3)" },
+      "to": { ipa: "/tuː/ (tu)", vi: "để, đến, tới" },
+      "uyên": { ipa: "/wiən˧˧/ (Uyên)", vi: "tên riêng: bé Uyên" },
+      "vietnam": { ipa: "/ˌvjetˈnæm/ (việt-nam)", vi: "nước Việt Nam" },
+      "vũ": { ipa: "/vu˦ˀ˥/ (Vũ)", vi: "họ Vũ (tên riêng)" },
+      "want": { ipa: "/wɒnt/ (oăn-t)", vi: "muốn" },
+      "water": { ipa: "/ˈwɔː.tər/ (oa-tờ)", vi: "nước, nước lọc" },
+      "weigh": { ipa: "/weɪ/ (uây)", vi: "cân nặng" },
+      "what": { ipa: "/wɒt/ (oát)", vi: "cái gì, gì" },
+      "when": { ipa: "/wen/ (oen)", vi: "khi nào" },
+      "where": { ipa: "/weər/ (oe)", vi: "ở đâu" },
+      "which": { ipa: "/wɪtʃ/ (uít-ch)", vi: "nào (cái nào)" },
+      "with": { ipa: "/wɪð/ (uít-đ)", vi: "với, cùng với" },
+      "years": { ipa: "/jɪərz/ (i-ơ-z)", vi: "năm (tuổi)" },
+      "yes": { ipa: "/jes/ (iét-s)", vi: "có, vâng" },
+      "you": { ipa: "/juː/ (diu)", vi: "bạn, em" },
+      "your": { ipa: "/jɔːr/ (dio)", vi: "của bạn" }
+    };
+
+    /* =========================================================================
+       3. APP STATE & WEB AUDIO CHIME
+       ========================================================================= */
+    let currentMode = 1; // 1 = Intro, 2 = Q&A
+    let speechRate = 0.95; // Default normal speed
+    let isReadingAll = false;
+    let readAllIndex = 0;
+    let activeCardId = null;
+    let modalWordRaw = "";
+    let audioCtx = null;
+    let englishVoice = null;
+    let vietnameseVoice = null;
+    let lastTapInfo = { word: "", time: 0 };
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    // Gentle synthesized "ting" chime
+    function playChime(freq = 660, duration = 0.14) {
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + duration);
+
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration + 0.06);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration + 0.08);
+      } catch (e) {
+        // Ignore audio errors safely
+      }
+    }
+
+    /* =========================================================================
+       4. SMART SPEECH SYNTHESIS (EN + VI PROPER NAMES + iOS COMPATIBLE)
+       ========================================================================= */
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const enPreferred = ["Samantha", "Karen", "Daniel", "Tessa", "Moira", "Google US English", "Google UK English Female", "Alex"];
+      for (const name of enPreferred) {
+        const found = voices.find(v => v.name.toLowerCase().includes(name.toLowerCase()) && v.lang.startsWith("en"));
+        if (found) { englishVoice = found; break; }
+      }
+      if (!englishVoice) {
+        englishVoice = voices.find(v => v.lang === "en-US") || voices.find(v => v.lang.startsWith("en")) || null;
+      }
+      vietnameseVoice = voices.find(v => v.lang.startsWith("vi")) || null;
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function stopSpeech() {
+      isReadingAll = false;
+      updateReadAllButton();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    // Split text into English / Vietnamese segments so Vietnamese proper names sound natural
+    function splitByVietnameseNames(text) {
+      const pattern = /(Vũ Ngọc Nhã Uyên|Ngô Quyền|Quảng Ngãi|Uyên)/g;
+      const parts = text.split(pattern).filter(p => p.length > 0);
+      return parts.map(part => ({
+        text: part,
+        isVi: /^(Vũ Ngọc Nhã Uyên|Ngô Quyền|Quảng Ngãi|Uyên)$/.test(part)
+      }));
+    }
+
+    // Fallback phonetic pronunciation if device has no Vietnamese voice
+    function getViFallbackText(name) {
+      if (name === "Vũ Ngọc Nhã Uyên") return "Vu Ngoc Nha Uyen";
+      if (name === "Ngô Quyền") return "Ngo Quyen";
+      if (name === "Quảng Ngãi") return "Quang Ngai";
+      if (name === "Uyên") return "Uyen";
+      return name;
+    }
+
+    // Strip punctuation and symbols before TTS so engines NEVER read "dot" or punctuation names
+    function cleanSpeechText(text, lang = "en") {
+      if (!text) return "";
+      let cleaned = String(text)
+        .replace(/[\u201C\u201D\u2018\u2019"'`]/g, "")
+        .replace(/[.,!?;:…—–()\[\]{}<>/\\|@#$%^&*_~+=]/g, " ");
+
+      cleaned = cleaned
+        .replace(/\bvs\.?\b/gi, " versus ")
+        .replace(/\betc\.?\b/gi, " et cetera ")
+        .replace(/\bdr\.?\b/gi, lang === "vi" ? " bác sĩ " : " doctor ")
+        .replace(/\bmr\.?\b/gi, " mister ")
+        .replace(/\bmrs\.?\b/gi, " missus ")
+        .replace(/\bms\.?\b/gi, " miss ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (lang === "vi") {
+        cleaned = cleaned.replace(/(\s+(dot|chấm))+$/i, "").trim();
+      }
+      return cleaned;
+    }
+
+    function speakText(text, onDone = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt chưa hỗ trợ đọc giọng nói.");
+        if (onDone) onDone();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+
+      const segments = splitByVietnameseNames(text);
+      let idx = 0;
+
+      function speakNext() {
+        if (idx >= segments.length) {
+          if (onDone) onDone();
+          return;
+        }
+        const seg = segments[idx++];
+        const rawTrimmed = seg.text.trim();
+        if (!rawTrimmed) {
+          speakNext();
+          return;
+        }
+
+        const utter = new SpeechSynthesisUtterance();
+        if (seg.isVi && vietnameseVoice) {
+          const cleanedVi = cleanSpeechText(rawTrimmed, "vi");
+          if (!cleanedVi) { speakNext(); return; }
+          utter.text = cleanedVi;
+          utter.voice = vietnameseVoice;
+          utter.lang = vietnameseVoice.lang || "vi-VN";
+          utter.rate = Math.min(1.0, speechRate + 0.05);
+        } else if (seg.isVi && !vietnameseVoice) {
+          const fallbackVi = cleanSpeechText(getViFallbackText(rawTrimmed), "vi");
+          if (!fallbackVi) { speakNext(); return; }
+          utter.text = fallbackVi;
+          if (englishVoice) utter.voice = englishVoice;
+          utter.lang = englishVoice ? englishVoice.lang : "en-US";
+          utter.rate = speechRate;
+        } else {
+          const cleanedEn = cleanSpeechText(rawTrimmed, "en");
+          if (!cleanedEn) { speakNext(); return; }
+          utter.text = cleanedEn;
+          if (englishVoice) utter.voice = englishVoice;
+          utter.lang = englishVoice ? englishVoice.lang : "en-US";
+          utter.rate = speechRate;
+        }
+        utter.pitch = 1.05;
+        utter.onend = () => speakNext();
+        utter.onerror = () => speakNext();
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNext();
+    }
+
+    /* =========================================================================
+       5. UI NAVIGATION & SPEED CONTROLS
+       ========================================================================= */
+    function openMode(mode) {
+      playChime(587, 0.14);
+      stopSpeech();
+      currentMode = mode;
+      activeCardId = null;
+
+      document.getElementById("home-screen").classList.add("hidden");
+      document.getElementById("game-screen").classList.remove("hidden");
+
+      const titleEl = document.getElementById("mode-title");
+      const readAllWrap = document.getElementById("read-all-wrap");
+
+      if (mode === 1) {
+        titleEl.textContent = "📖 Bài giới thiệu của bé Uyên";
+        readAllWrap.classList.remove("hidden");
+        renderMode1();
+      } else {
+        titleEl.textContent = "❓ Hỏi - Đáp (Q&A) cùng Uyên";
+        readAllWrap.classList.add("hidden");
+        renderMode2();
+      }
+
+      updateSpeedButtons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      playChime(523, 0.12);
+      stopSpeech();
+      document.getElementById("game-screen").classList.add("hidden");
+      document.getElementById("home-screen").classList.remove("hidden");
+      updateSpeedButtons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setSpeed(rate) {
+      playChime(784, 0.08);
+      speechRate = rate;
+      updateSpeedButtons();
+      showToast(rate < 0.85 ? "🐢 Đã chuyển tốc độ: Chậm" : "🐇 Đã chuyển tốc độ: Bình thường");
+    }
+
+    function updateSpeedButtons() {
+      const ids = [
+        ["btn-slow", "btn-normal"],
+        ["home-btn-slow", "home-btn-normal"]
+      ];
+      const activeCls = "bg-blue-500 text-white shadow-sm";
+      const idleCls = "text-slate-600 hover:bg-slate-200";
+
+      for (const [slowId, normId] of ids) {
+        const slowBtn = document.getElementById(slowId);
+        const normBtn = document.getElementById(normId);
+        if (!slowBtn || !normBtn) continue;
+        if (speechRate < 0.85) {
+          slowBtn.className = `btn-3d px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${activeCls}`;
+          normBtn.className = `btn-3d px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${idleCls}`;
+        } else {
+          slowBtn.className = `btn-3d px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${idleCls}`;
+          normBtn.className = `btn-3d px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${activeCls}`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       6. TOKENIZE SENTENCES INTO INTERACTIVE WORDS
+       ========================================================================= */
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function tokenizeSentence(sentence) {
+      return sentence.split(" ").map(token => {
+        const safe = escapeHtml(token);
+        const encoded = encodeURIComponent(token);
+        return `<span class="word-token" data-word="${encoded}" ondblclick="onWordDblClick(event, '${encoded}')" ontouchend="onWordTouchEnd(event, '${encoded}')">${safe}</span>`;
+      }).join(" ");
+    }
+
+    /* =========================================================================
+       7. RENDER MODE 1 (SELF-INTRODUCTION) & MODE 2 (Q&A)
+       ========================================================================= */
+    function renderMode1() {
+      const container = document.getElementById("content-list");
+      container.innerHTML = INTRO_DATA.map((item, idx) => `
+        <article
+          id="card-m1-${idx}"
+          onclick="handleCardClick('card-m1-${idx}', 'vi-m1-${idx}', '${escapeHtml(item.en).replace(/'/g, "\\'")}')"
+          class="card-sentence cursor-pointer bg-white rounded-3xl border-2 border-amber-200 p-4 sm:p-5 flex items-start gap-3 sm:gap-4"
+        >
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-pink-400 to-rose-500 text-white font-fun font-bold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-sm">
+            ${idx + 1}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-lg sm:text-2xl font-extrabold text-slate-800 leading-relaxed">
+              ${tokenizeSentence(item.en)}
+            </p>
+            <div id="vi-m1-${idx}" class="hidden vi-box mt-2.5 inline-block bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-sm sm:text-base px-3.5 py-1.5 rounded-2xl">
+              🇻🇳 ${escapeHtml(item.vi)}
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+            <span class="speaker-icon">🔊</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderMode2() {
+      const container = document.getElementById("content-list");
+      container.innerHTML = QA_DATA.map((item, idx) => `
+        <article class="bg-white rounded-3xl border-2 border-teal-200 p-4 sm:p-5 shadow-[0_6px_18px_rgba(20,184,166,0.12)] space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-teal-500 text-white font-fun font-bold text-sm shadow-sm">
+              ${idx + 1}
+            </span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600">Cặp Hỏi - Đáp</span>
+          </div>
+
+          <!-- Question Card -->
+          <div
+            id="card-q-${idx}"
+            onclick="handleCardClick('card-q-${idx}', 'vi-q-${idx}', '${escapeHtml(item.q).replace(/'/g, "\\'")}')"
+            class="card-sentence cursor-pointer rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-3.5 flex items-start gap-3"
+          >
+            <span class="shrink-0 bg-sky-500 text-white font-fun font-bold text-xs px-2.5 py-1 rounded-xl mt-0.5">HỎI</span>
+            <div class="flex-1 min-w-0">
+              <p class="text-base sm:text-xl font-extrabold text-sky-900 leading-relaxed">
+                ${tokenizeSentence(item.q)}
+              </p>
+              <div id="vi-q-${idx}" class="hidden vi-box mt-2 inline-block bg-white border border-sky-200 text-sky-800 font-bold text-xs sm:text-sm px-3 py-1 rounded-xl">
+                🇻🇳 ${escapeHtml(item.qVi)}
+              </div>
+            </div>
+            <span class="speaker-icon text-lg shrink-0">🔊</span>
+          </div>
+
+          <!-- Answer Card -->
+          <div
+            id="card-a-${idx}"
+            onclick="handleCardClick('card-a-${idx}', 'vi-a-${idx}', '${escapeHtml(item.a).replace(/'/g, "\\'")}')"
+            class="card-sentence cursor-pointer rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 p-3.5 flex items-start gap-3"
+          >
+            <span class="shrink-0 bg-emerald-500 text-white font-fun font-bold text-xs px-2.5 py-1 rounded-xl mt-0.5">ĐÁP</span>
+            <div class="flex-1 min-w-0">
+              <p class="text-base sm:text-xl font-extrabold text-emerald-900 leading-relaxed">
+                ${tokenizeSentence(item.a)}
+              </p>
+              <div id="vi-a-${idx}" class="hidden vi-box mt-2 inline-block bg-white border border-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm px-3 py-1 rounded-xl">
+                🇻🇳 ${escapeHtml(item.aVi)}
+              </div>
+            </div>
+            <span class="speaker-icon text-lg shrink-0">🔊</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* =========================================================================
+       8. INTERACTION: SINGLE CLICK (SENTENCE) & DOUBLE CLICK (WORD)
+       ========================================================================= */
+    function highlightCard(cardId, viId) {
+      if (activeCardId) {
+        const prev = document.getElementById(activeCardId);
+        if (prev) {
+          prev.classList.remove("active-reading");
+          const prevSpk = prev.querySelector(".speaker-icon");
+          if (prevSpk) prevSpk.classList.remove("speaking-icon");
+        }
+      }
+      activeCardId = cardId;
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.classList.add("active-reading");
+        const spk = card.querySelector(".speaker-icon");
+        if (spk) spk.classList.add("speaking-icon");
+      }
+      const viEl = document.getElementById(viId);
+      if (viEl) viEl.classList.remove("hidden");
+    }
+
+    function handleCardClick(cardId, viId, text) {
+      if (isReadingAll) {
+        stopSpeech();
+      }
+      playChime(659, 0.11);
+      highlightCard(cardId, viId);
+      speakText(text, () => {
+        const card = document.getElementById(cardId);
+        if (card) {
+          const spk = card.querySelector(".speaker-icon");
+          if (spk) spk.classList.remove("speaking-icon");
+        }
+      });
+    }
+
+    // Read All sequentially (Mode 1)
+    function toggleReadAll() {
+      if (isReadingAll) {
+        stopSpeech();
+        return;
+      }
+      playChime(784, 0.14);
+      isReadingAll = true;
+      readAllIndex = 0;
+      updateReadAllButton();
+      readNextInPassage();
+    }
+
+    function updateReadAllButton() {
+      const btn = document.getElementById("btn-read-all");
+      if (!btn) return;
+      if (isReadingAll) {
+        btn.innerHTML = "⏹️ Dừng đọc";
+        btn.className = "btn-3d inline-flex items-center gap-1.5 bg-gradient-to-r from-slate-700 to-slate-800 text-white font-fun font-bold text-sm sm:text-base px-4 py-2 rounded-2xl shadow-[0_4px_0_#0f172a] border-2 border-white";
+      } else {
+        btn.innerHTML = "🔊 Đọc tất cả";
+        btn.className = "btn-3d inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-fun font-bold text-sm sm:text-base px-4 py-2 rounded-2xl shadow-[0_4px_0_#be123c] border-2 border-white";
+      }
+    }
+
+    function readNextInPassage() {
+      if (!isReadingAll || readAllIndex >= INTRO_DATA.length) {
+        isReadingAll = false;
+        updateReadAllButton();
+        return;
+      }
+      const idx = readAllIndex;
+      const item = INTRO_DATA[idx];
+      const cardId = `card-m1-${idx}`;
+      const viId = `vi-m1-${idx}`;
+
+      highlightCard(cardId, viId);
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      speakText(item.en, () => {
+        if (!isReadingAll) return;
+        readAllIndex++;
+        setTimeout(readNextInPassage, 380);
+      });
+    }
+
+    /* =========================================================================
+       9. VOCABULARY MODAL (DOUBLE-CLICK & MOBILE DOUBLE-TAP)
+       ========================================================================= */
+    function cleanWord(raw) {
+      return decodeURIComponent(raw)
+        .replace(/[’‘]/g, "'")
+        .replace(/^[^a-zA-ZÀ-ỹ0-9']+|[^a-zA-ZÀ-ỹ0-9']+$/g, "")
+        .trim();
+    }
+
+    function onWordDblClick(event, encodedWord) {
+      event.stopPropagation();
+      event.preventDefault();
+      openVocabModal(encodedWord);
+    }
+
+    function onWordTouchEnd(event, encodedWord) {
+      const now = Date.now();
+      const cleaned = cleanWord(encodedWord).toLowerCase();
+      if (lastTapInfo.word === cleaned && now - lastTapInfo.time < 340) {
+        event.stopPropagation();
+        event.preventDefault();
+        lastTapInfo = { word: "", time: 0 };
+        openVocabModal(encodedWord);
+      } else {
+        lastTapInfo = { word: cleaned, time: now };
+      }
+    }
+
+    function openVocabModal(encodedWord) {
+      const cleaned = cleanWord(encodedWord);
+      if (!cleaned) return;
+      modalWordRaw = cleaned;
+
+      const lookupKey = cleaned.toLowerCase();
+      const entry = DICTIONARY[lookupKey];
+
+      document.getElementById("modal-word").textContent = cleaned;
+      if (entry) {
+        document.getElementById("modal-ipa").textContent = entry.ipa;
+        document.getElementById("modal-meaning").textContent = entry.vi;
+      } else {
+        document.getElementById("modal-ipa").textContent = "Đang cập nhật phiên âm";
+        document.getElementById("modal-meaning").textContent = "Từ vựng trong bài học";
+      }
+
+      const modal = document.getElementById("vocab-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      playChime(880, 0.14);
+      speakText(cleanSpeechText(cleaned, "en"));
+    }
+
+    function speakModalWord() {
+      if (!modalWordRaw) return;
+      playChime(740, 0.09);
+      speakText(cleanSpeechText(modalWordRaw, "en"));
+    }
+
+    function closeVocabModal() {
+      const modal = document.getElementById("vocab-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleModalBackdrop(event) {
+      if (event.target.id === "vocab-modal") {
+        closeVocabModal();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 1800);
+    }
+
+    // Initialize speed toggle highlight on load
+    updateSpeedButtons();
+  </script>
+</body>
+</html>
